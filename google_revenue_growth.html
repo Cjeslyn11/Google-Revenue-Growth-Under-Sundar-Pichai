@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Google/Alphabet Revenue Growth Under Sundar Pichai</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            background: #f8f9fa;
+            min-height: 100vh;
+        }
+        .container {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+            border-top: 5px solid transparent;
+            border-image: linear-gradient(to right, #4285f4, #ea4335, #fbbc04, #34a853) 1;
+        }
+        h1 {
+            color: #4285f4;
+            text-align: center;
+            margin-bottom: 10px;
+            font-size: 2em;
+        }
+        .subtitle {
+            text-align: center;
+            color: #5f6368;
+            margin-bottom: 30px;
+            font-size: 1.1em;
+        }
+        .chart-container {
+            position: relative;
+            height: 500px;
+            margin: 30px 0;
+        }
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-top: 30px;
+        }
+        .stat-card {
+            background: #4285f4;
+            color: white;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+        .stat-card:nth-child(1) {
+            background: #4285f4;
+        }
+        .stat-card:nth-child(2) {
+            background: #ea4335;
+        }
+        .stat-card:nth-child(3) {
+            background: #fbbc04;
+        }
+        .stat-card:nth-child(4) {
+            background: #34a853;
+        }
+        .stat-value {
+            font-size: 2em;
+            font-weight: bold;
+            margin: 10px 0;
+        }
+        .stat-label {
+            font-size: 0.9em;
+            opacity: 0.9;
+        }
+        .highlight {
+            background: #ea4335;
+        }
+        .info-section {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+            line-height: 1.8;
+            border-left: 4px solid #4285f4;
+        }
+        .milestone {
+            display: flex;
+            align-items: center;
+            margin: 15px 0;
+            padding: 15px;
+            background: white;
+            border-left: 4px solid #4285f4;
+            border-radius: 5px;
+        }
+        .milestone:nth-child(even) {
+            border-left-color: #ea4335;
+        }
+        .milestone:nth-child(3n) {
+            border-left-color: #fbbc04;
+        }
+        .milestone:nth-child(4n) {
+            border-left-color: #34a853;
+        }
+        .year {
+            font-weight: bold;
+            color: #4285f4;
+            margin-right: 15px;
+            font-size: 1.2em;
+            min-width: 50px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>📈 Google's Revenue Growth Under Sundar Pichai</h1>
+        <div class="subtitle">CEO Since August 2015 | Alphabet CEO Since December 2019</div>
+
+        <div class="chart-container">
+            <canvas id="revenueChart"></canvas>
+        </div>
+
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-label">2015 Revenue</div>
+                <div class="stat-value">$74.5B</div>
+                <div class="stat-label">When Pichai became CEO</div>
+            </div>
+            <div class="stat-card highlight">
+                <div class="stat-label">2021 Revenue</div>
+                <div class="stat-value">$257.6B</div>
+                <div class="stat-label">Record 41.2% YoY growth</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-label">Total Growth</div>
+                <div class="stat-value">441%</div>
+                <div class="stat-label">Under Pichai's leadership</div>
+            </div>
+            <div class="stat-card highlight">
+                <div class="stat-label">2025 Revenue</div>
+                <div class="stat-value">$403.0B</div>
+                <div class="stat-label">Latest full year</div>
+            </div>
+        </div>
+
+        <div class="info-section">
+            <h2 style="color: #4285f4; margin-top: 0;">Key Milestones Under Sundar Pichai</h2>
+            
+            <div class="milestone">
+                <span class="year">2015</span>
+                <span>Sundar Pichai appointed as Google CEO (August 10). Revenue: $74.5B</span>
+            </div>
+            
+            <div class="milestone">
+                <span class="year">2016</span>
+                <span>First full year as CEO. Revenue grew to $90.3B (+21.2%)</span>
+            </div>
+            
+            <div class="milestone">
+                <span class="year">2019</span>
+                <span>Promoted to Alphabet CEO (December). Revenue: $161.9B</span>
+            </div>
+            
+            <div class="milestone">
+                <span class="year">2020</span>
+                <span>Navigated pandemic challenges. Revenue: $182.5B (+12.7%)</span>
+            </div>
+            
+            <div class="milestone">
+                <span class="year">2021</span>
+                <span>Record growth year. Revenue: $257.6B (+41.2%) - highest growth under Pichai</span>
+            </div>
+            
+            <div class="milestone">
+                <span class="year">2022</span>
+                <span>Maintained momentum despite economic headwinds. Revenue: $282.8B (+9.8%)</span>
+            </div>
+            
+            <div class="milestone">
+                <span class="year">2023</span>
+                <span>AI transformation begins. Revenue: $307.4B (+8.7%)</span>
+            </div>
+            
+            <div class="milestone">
+                <span class="year">2024</span>
+                <span>AI integration accelerates. Revenue: $350.0B (+13.9%)</span>
+            </div>
+            
+            <div class="milestone">
+                <span class="year">2025</span>
+                <span>Crossed $400B milestone with $403B revenue (+15.1% YoY). Gemini reached 750M monthly users.</span>
+            </div>
+        </div>
+
+        <div class="info-section">
+            <h2 style="color: #4285f4; margin-top: 0;">Growth Analysis</h2>
+            <p><strong>Average Annual Growth Rate:</strong> Under Pichai's leadership, Google/Alphabet has achieved an average revenue growth rate of approximately 16-17% per year.</p>
+            
+            <p><strong>Revenue Multiplier:</strong> Revenue has grown 5.4x from $74.5B in 2015 to $403B in 2025, demonstrating exceptional sustained growth over a decade.</p>
+            
+            <p><strong>Market Leadership:</strong> Alphabet has maintained its position as one of the world's most valuable companies, with market cap exceeding $2.3 trillion.</p>
+            
+            <p><strong>Key Drivers:</strong> Growth has been fueled by Google Search dominance, YouTube expansion (surpassing $60B annual revenue in 2025), Google Cloud's 48% YoY growth to $17.7B in Q4 2025, and AI integration across all products with Gemini reaching 750M monthly active users.</p>
+            
+            <p><strong>Strategic Shifts:</strong> Pichai has successfully led the company's transformation from a search-focused company to a diversified tech giant with strong positions in cloud computing, AI, hardware (Pixel), and subscription services. The company's AI investments are now driving meaningful revenue growth across all segments.</p>
+        </div>
+    </div>
+
+    <script>
+        const ctx = document.getElementById('revenueChart').getContext('2d');
+        
+        const data = {
+            labels: ['2014', '2015', '2016', '2017', '2018', '2019', '2020', '2021', '2022', '2023', '2024', '2025'],
+            datasets: [{
+                label: 'Annual Revenue (Billions USD)',
+                data: [66.0, 74.5, 90.3, 110.9, 136.8, 161.9, 182.5, 257.6, 282.8, 307.4, 350.0, 403.0],
+                backgroundColor: 'rgba(66, 133, 244, 0.2)',
+                borderColor: '#4285f4',
+                borderWidth: 3,
+                pointBackgroundColor: function(context) {
+                    const colors = ['#4285f4', '#ea4335', '#fbbc04', '#34a853'];
+                    return colors[context.dataIndex % colors.length];
+                },
+                pointBorderColor: '#fff',
+                pointBorderWidth: 2,
+                pointRadius: 6,
+                pointHoverRadius: 8,
+                fill: true,
+                tension: 0.4
+            }]
+        };
+
+        const config = {
+            type: 'line',
+            data: data,
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    title: {
+                        display: true,
+                        text: 'Alphabet/Google Annual Revenue (2014-2025)',
+                        font: {
+                            size: 18,
+                            weight: 'bold'
+                        },
+                        color: '#4285f4',
+                        padding: 20
+                    },
+                    legend: {
+                        display: true,
+                        position: 'top',
+                        labels: {
+                            font: {
+                                size: 14
+                            },
+                            color: '#5f6368'
+                        }
+                    },
+                    tooltip: {
+                        callbacks: {
+                            label: function(context) {
+                                let label = context.dataset.label || '';
+                                if (label) {
+                                    label += ': ';
+                                }
+                                label += '$' + context.parsed.y.toFixed(1) + 'B';
+                                
+                                // Calculate YoY growth
+                                const currentIndex = context.dataIndex;
+                                if (currentIndex > 0) {
+                                    const prevValue = context.dataset.data[currentIndex - 1];
+                                    const currentValue = context.parsed.y;
+                                    const growth = ((currentValue - prevValue) / prevValue * 100).toFixed(1);
+                                    label += ' (↑' + growth + '%)';
+                                }
+                                return label;
+                            }
+                        },
+                        backgroundColor: 'rgba(0, 0, 0, 0.8)',
+                        padding: 12,
+                        titleFont: {
+                            size: 14
+                        },
+                        bodyFont: {
+                            size: 13
+                        }
+                    },
+                    annotation: {
+                        annotations: {
+                            line1: {
+                                type: 'line',
+                                xMin: 1,
+                                xMax: 1,
+                                borderColor: '#ea4335',
+                                borderWidth: 2,
+                                borderDash: [6, 6],
+                                label: {
+                                    display: true,
+                                    content: 'Pichai becomes Google CEO',
+                                    position: 'start',
+                                    backgroundColor: '#ea4335',
+                                    color: 'white',
+                                    font: {
+                                        size: 11
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        ticks: {
+                            callback: function(value) {
+                                return '$' + value + 'B';
+                            },
+                            font: {
+                                size: 12
+                            },
+                            color: '#5f6368'
+                        },
+                        grid: {
+                            color: 'rgba(0, 0, 0, 0.05)'
+                        }
+                    },
+                    x: {
+                        ticks: {
+                            font: {
+                                size: 12
+                            },
+                            color: '#5f6368'
+                        },
+                        grid: {
+                            display: false
+                        }
+                    }
+                }
+            }
+        };
+
+        new Chart(ctx, config);
+    </script>
+</body>
+</html>
